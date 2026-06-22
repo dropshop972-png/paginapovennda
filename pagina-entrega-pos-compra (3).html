@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#04342C">
+<title>Acesso Liberado – Metabolismo Ativo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --verde-escuro: #04342C;
+  --verde-medio: #0F6E56;
+  --verde-vivo: #1D9E75;
+  --verde-claro: #E1F5EE;
+  --verde-text: #085041;
+  --dourado: #FAC775;
+  --dourado-escuro: #EF9F27;
+  --dourado-bg: #FEF3DC;
+  --dourado-text: #412402;
+  --branco: #FFFFFF;
+  --cinza-bg: #F2F4F3;
+  --cinza-card: #FAFAF9;
+  --cinza-borda: #EAEAE8;
+  --cinza-texto: #5A5A58;
+  --cinza-muted: #999997;
+  --azul-bg: #EDF4FB;
+  --preto-soft: #1A1A18;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  background: var(--cinza-bg);
+  min-height: 100vh;
+  color: var(--preto-soft);
+}
+
+/* ── PROGRESS BAR ── */
+.progress-bar {
+  background: var(--verde-escuro);
+  padding: 14px 20px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
+}
+.pb-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  max-width: 110px;
+}
+.pb-circle {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800;
+  transition: all 0.3s;
+}
+.pb-circle.done { background: var(--dourado); color: var(--dourado-text); }
+.pb-label { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.45); padding-bottom: 12px; }
+.pb-label.done { color: var(--dourado); }
+.pb-line {
+  flex: 1; height: 2px; background: rgba(255,255,255,0.15);
+  margin-bottom: 28px; max-width: 50px;
+}
+.pb-line.done { background: var(--dourado); }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(160deg, #04342C 0%, #0a5c46 55%, #0F6E56 100%);
+  padding: 44px 20px 52px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(250,199,117,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(29,158,117,0.18) 0%, transparent 45%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(250,199,117,0.12);
+  border: 1px solid rgba(250,199,117,0.28);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dourado);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  position: relative; z-index: 1;
+}
+.hero-badge .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--dourado);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero h1 {
+  font-size: clamp(26px, 6vw, 34px);
+  font-weight: 900;
+  color: var(--branco);
+  line-height: 1.18;
+  margin-bottom: 14px;
+  position: relative; z-index: 1;
+  letter-spacing: -0.02em;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--dourado);
+}
+.hero-desc {
+  font-size: 15px;
+  color: rgba(159,225,203,0.9);
+  line-height: 1.65;
+  max-width: 380px;
+  margin: 0 auto 28px;
+  position: relative; z-index: 1;
+}
+.hero-emoji {
+  font-size: 52px;
+  margin-bottom: 14px;
+  display: block;
+  animation: bounce 1.4s ease-in-out infinite alternate;
+  position: relative; z-index: 1;
+}
+@keyframes bounce {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-10px) scale(1.05); }
+}
+
+/* HERO STATS */
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  position: relative; z-index: 1;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: 340px;
+  margin: 0 auto;
+  backdrop-filter: blur(4px);
+}
+.hs-item {
+  flex: 1;
+  padding: 14px 10px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.hs-item:last-child { border-right: none; }
+.hs-num {
+  font-size: 20px; font-weight: 900; color: var(--dourado);
+  line-height: 1;
+}
+.hs-label {
+  font-size: 10px; color: rgba(255,255,255,0.5);
+  margin-top: 3px; line-height: 1.3; font-weight: 600;
+}
+
+/* ── CONTAINER ── */
+.container {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 16px 72px;
+}
+
+/* ── SECTION LABEL ── */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--cinza-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 24px 0 10px;
+}
+.section-label::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: var(--cinza-borda);
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--branco);
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.05);
+  border: 1px solid var(--cinza-borda);
+}
+
+.card-header {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 20px;
+}
+.card-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+.ci-verde { background: var(--verde-claro); }
+.ci-dourado { background: var(--dourado-bg); }
+.ci-azul { background: var(--azul-bg); }
+.ci-cinza { background: #F0F0EE; }
+
+.card-title { font-size: 16px; font-weight: 800; color: var(--verde-escuro); line-height: 1.2; }
+.card-sub { font-size: 12px; color: var(--cinza-muted); margin-top: 3px; font-weight: 500; }
+
+/* ── BOTÕES ── */
+.btn-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: linear-gradient(100deg, #FAC775 0%, #EF9F27 100%);
+  color: var(--dourado-text);
+  font-size: 16px;
+  font-weight: 900;
+  padding: 17px 20px;
+  border-radius: 14px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 20px rgba(239,159,39,0.35);
+  letter-spacing: -0.01em;
+}
+.btn-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(239,159,39,0.45);
+}
+.btn-main:active { transform: translateY(0); }
+.btn-main .btn-icon { font-size: 20px; }
+
+.btn-secondary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%;
+  background: var(--verde-claro);
+  color: var(--verde-text);
+  font-size: 15px; font-weight: 700;
+  padding: 15px 20px;
+  border-radius: 14px;
+  text-decoration: none;
+  border: none; cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 10px;
+}
+.btn-secondary:hover { background: #b8ebd8; }
+
+.btn-hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--cinza-muted);
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* ── FEATURE LIST ── */
+.feature-list { display: flex; flex-direction: column; gap: 0; }
+.feature-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--cinza-borda);
+}
+.feature-item:last-child { border-bottom: none; }
+.fi-emoji { font-size: 26px; flex-shrink: 0; }
+.fi-text { flex: 1; }
+.fi-title { font-size: 14px; font-weight: 700; color: var(--verde-escuro); }
+.fi-desc { font-size: 12px; color: var(--cinza-texto); margin-top: 2px; line-height: 1.45; }
+.fi-badge {
+  background: var(--verde-claro);
+  color: var(--verde-text);
+  font-size: 11px; font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 100px;
+  white-space: nowrap; flex-shrink: 0;
+}
+
+/* ── INSTALL TABS ── */
+.os-tabs {
+  display: flex; gap: 8px; margin-bottom: 18px;
+}
+.os-tab {
+  flex: 1; padding: 11px 8px;
+  border-radius: 10px;
+  border: 2px solid var(--cinza-borda);
+  background: none;
+  font-size: 14px; font-weight: 700;
+  color: var(--cinza-muted);
+  cursor: pointer; transition: all 0.2s;
+  font-family: inherit;
+}
+.os-tab.active {
+  border-color: var(--verde-vivo);
+  color: var(--verde-text);
+  background: var(--verde-claro);
+}
+.os-content { display: none; }
+.os-content.active { display: block; }
+
+.install-step {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid #f5f5f3;
+}
+.install-step:last-child { border-bottom: none; }
+.is-num {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--verde-escuro); color: white;
+  font-size: 12px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.is-text { font-size: 13px; color: var(--cinza-texto); line-height: 1.55; }
+.is-text strong { color: var(--preto-soft); }
+
+/* ── STEPS ── */
+.steps { display: flex; flex-direction: column; gap: 0; }
+.step {
+  display: flex; gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--cinza-borda);
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--verde-vivo), #0a7a5a);
+  color: white; font-size: 14px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+  box-shadow: 0 3px 10px rgba(29,158,117,0.3);
+}
+.step-title { font-size: 14px; font-weight: 800; color: var(--verde-escuro); }
+.step-desc { font-size: 13px; color: var(--cinza-texto); margin-top: 4px; line-height: 1.55; }
+
+/* ── SUPORTE ── */
+.suporte-box {
+  background: linear-gradient(135deg, #f7faf8 0%, #eef6f2 100%);
+  border-radius: 16px; padding: 24px; text-align: center;
+  border: 1px solid #d8ede5;
+}
+.s-icon { font-size: 36px; margin-bottom: 10px; }
+.s-title { font-size: 16px; font-weight: 800; color: var(--verde-escuro); margin-bottom: 8px; }
+.s-desc { font-size: 13px; color: var(--cinza-texto); line-height: 1.6; margin-bottom: 18px; max-width: 300px; margin-left: auto; margin-right: auto; }
+.btn-whats {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #25D366; color: white;
+  font-size: 15px; font-weight: 800;
+  padding: 14px 28px; border-radius: 100px;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(37,211,102,0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-whats:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.45); }
+
+/* ── PROMISE STRIP ── */
+.promise-strip {
+  background: var(--verde-escuro);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 14px;
+}
+.ps-icon { font-size: 28px; flex-shrink: 0; }
+.ps-text { font-size: 13px; color: rgba(159,225,203,0.9); line-height: 1.55; }
+.ps-text strong { color: var(--dourado); font-size: 14px; display: block; margin-bottom: 2px; }
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center; padding: 24px 20px;
+  font-size: 12px; color: var(--cinza-muted); line-height: 1.8;
+}
+.footer strong { color: var(--verde-escuro); font-size: 13px; }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--cinza-borda); margin: 4px 0 16px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 400px) {
+  .hero h1 { font-size: 24px; }
+  .hero-stats { max-width: 300px; }
+  .hs-num { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- BARRA DE PROGRESSO -->
+<div class="progress-bar">
+  <div class="pb-step">
+    <div class="pb-circle done">✓</div>
+    <div class="pb-label done">Pagamento</div>
+  </div>
+  <div class="pb-line done"></div>
+  <div class="pb-step">
+    <div class="pb-circle done">✓</div>
+    <div class="pb-label done">Confirmado</div>
+  </div>
+  <div class="pb-line done"></div>
+  <div class="pb-step">
+    <div class="pb-circle done">🎉</div>
+    <div class="pb-label done">Acesso liberado</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-emoji">🎉</span>
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Bem-vindo ao Metabolismo Ativo
+  </div>
+  <h1>Seu acesso está<br><em>liberado agora!</em></h1>
+  <p class="hero-desc">Parabéns pela decisão! Você acabou de dar o primeiro passo para emagrecer de verdade — e não recuperar o peso.</p>
+
+  <div class="hero-stats">
+    <div class="hs-item">
+      <div class="hs-num">4</div>
+      <div class="hs-label">Pilares do método</div>
+    </div>
+    <div class="hs-item">
+      <div class="hs-num">14</div>
+      <div class="hs-label">Dias de plano guiado</div>
+    </div>
+    <div class="hs-item">
+      <div class="hs-num">∞</div>
+      <div class="hs-label">Acesso vitalício</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTEÚDO -->
+<div class="container">
+
+  <!-- PROMISE -->
+  <div class="promise-strip">
+    <div class="ps-icon">🔐</div>
+    <div class="ps-text">
+      <strong>Seu acesso está garantido</strong>
+      Baixe o ebook e acesse o app a qualquer momento. Seu conteúdo não expira.
+    </div>
+  </div>
+
+  <!-- SEU EBOOK -->
+  <div class="section-label">📗 Passo 1</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon ci-verde">📗</div>
+      <div>
+        <div class="card-title">Baixar o ebook agora</div>
+        <div class="card-sub">PDF completo · Acesso imediato · Leitura no celular</div>
+      </div>
+    </div>
+    <a class="btn-main" href="https://drive.google.com/file/d/19cqaw74ov4WSAl3HdZBKPmp32nd6VzQR/view?usp=drive_link" target="_blank">
+      <span class="btn-icon">📥</span> Baixar Metabolismo Ativo (PDF)
+    </a>
+    <p class="btn-hint">Abre diretamente no seu celular ou computador</p>
+  </div>
+
+  <!-- APP -->
+  <div class="section-label">📱 Passo 2</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon ci-dourado">📱</div>
+      <div>
+        <div class="card-title">Seu app de acompanhamento</div>
+        <div class="card-sub">Bônus exclusivo · Instala na tela inicial como um app real</div>
+      </div>
+    </div>
+
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="fi-emoji">✅</div>
+        <div class="fi-text">
+          <div class="fi-title">Hábitos diários dos 4 pilares</div>
+          <div class="fi-desc">Marque seus hábitos todo dia e mantenha a consistência</div>
+        </div>
+        <div class="fi-badge">Incluso</div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-emoji">🍽️</div>
+        <div class="fi-text">
+          <div class="fi-title">Registro de refeições</div>
+          <div class="fi-desc">Acompanhe o que você come de forma simples</div>
+        </div>
+        <div class="fi-badge">Incluso</div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-emoji">⚖️</div>
+        <div class="fi-text">
+          <div class="fi-title">Gráfico de evolução do peso</div>
+          <div class="fi-desc">Veja seu progresso visualmente ao longo do tempo</div>
+        </div>
+        <div class="fi-badge">Incluso</div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-emoji">📅</div>
+        <div class="fi-text">
+          <div class="fi-title">Plano interativo de 14 dias</div>
+          <div class="fi-desc">Cardápio + treino + checklist diário</div>
+        </div>
+        <div class="fi-badge">Incluso</div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <a class="btn-main" href="https://pay.kiwify.com.br/n5QLOUQ" target="_blank">
+        <span class="btn-icon">📲</span> Acessar meu app agora
+      </a>
+    </div>
+  </div>
+
+  <!-- COMO INSTALAR -->
+  <div class="section-label">📲 Instalar no celular</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon ci-azul">📲</div>
+      <div>
+        <div class="card-title">Instale o app na tela inicial</div>
+        <div class="card-sub">Como um app de verdade, sem precisar da loja</div>
+      </div>
+    </div>
+
+    <div class="os-tabs">
+      <button class="os-tab active" onclick="showOS('iphone', this)">🍎 iPhone</button>
+      <button class="os-tab" onclick="showOS('android', this)">🤖 Android</button>
+    </div>
+
+    <div class="os-content active" id="os-iphone">
+      <div class="install-step">
+        <div class="is-num">1</div>
+        <div class="is-text">Toque em <strong>"Acessar meu app"</strong> acima — o app abre no Safari</div>
+      </div>
+      <div class="install-step">
+        <div class="is-num">2</div>
+        <div class="is-text">Toque no ícone de <strong>compartilhar ⬆️</strong> na barra de baixo do Safari</div>
+      </div>
+      <div class="install-step">
+        <div class="is-num">3</div>
+        <div class="is-text">Role para baixo e toque em <strong>"Adicionar à Tela de Início"</strong></div>
+      </div>
+      <div class="install-step">
+        <div class="is-num">4</div>
+        <div class="is-text">Toque em <strong>"Adicionar"</strong> — o ícone aparece na sua tela inicial! 🎉</div>
+      </div>
+    </div>
+
+    <div class="os-content" id="os-android">
+      <div class="install-step">
+        <div class="is-num">1</div>
+        <div class="is-text">Toque em <strong>"Acessar meu app"</strong> acima — o app abre no Chrome</div>
+      </div>
+      <div class="install-step">
+        <div class="is-num">2</div>
+        <div class="is-text">Toque nos <strong>3 pontos ⋮</strong> no canto superior direito do Chrome</div>
+      </div>
+      <div class="install-step">
+        <div class="is-num">3</div>
+        <div class="is-text">Toque em <strong>"Adicionar à tela inicial"</strong> ou <strong>"Instalar app"</strong></div>
+      </div>
+      <div class="install-step">
+        <div class="is-num">4</div>
+        <div class="is-text">Confirme tocando em <strong>"Adicionar"</strong> — pronto, está na tela inicial! 🎉</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POR ONDE COMEÇAR -->
+  <div class="section-label">🚀 Por onde começar</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon ci-verde">🚀</div>
+      <div>
+        <div class="card-title">Seus próximos 3 passos</div>
+        <div class="card-sub">Faça hoje e já comece sua transformação</div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Leia a introdução do ebook hoje</div>
+          <div class="step-desc">Entenda por que as dietas falham e como os 4 pilares mudam isso. Leva 15 minutos.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Instale o app e registre seu peso inicial</div>
+          <div class="step-desc">Esse número é o seu ponto de partida. Não julgue — só observe e anote.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Inicie o Dia 1 do plano de 14 dias</div>
+          <div class="step-desc">Siga as orientações do app e marque os hábitos ao longo do dia. Simples assim.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPORTE -->
+  <div class="section-label">💬 Suporte</div>
+  <div class="card">
+    <div class="suporte-box">
+      <div class="s-icon">💬</div>
+      <div class="s-title">Precisa de ajuda?</div>
+      <div class="s-desc">
+        Se tiver qualquer dúvida sobre o acesso ao ebook ou ao app, entre em contato. Respondo rápido!
+      </div>
+      <a class="btn-whats" href="https://wa.me/258833953071" target="_blank">
+        💬 Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Metabolismo Ativo</strong><br>
+  Obrigado pela sua confiança. Estamos torcendo pelo seu sucesso! 🌿<br><br>
+  <span style="font-size:11px; color:#bbb;">Este conteúdo é educativo e não substitui acompanhamento médico ou nutricional individualizado.</span>
+</div>
+
+<script>
+function showOS(os, btn) {
+  document.querySelectorAll('.os-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.os-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('os-' + os).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
